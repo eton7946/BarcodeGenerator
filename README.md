@@ -25,10 +25,18 @@
 - **縮小至系統匣常駐**：點擊右上角關閉 `(X)` 或「收入系統匣」按鈕即可常駐於右下角系統匣；雙擊圖示喚醒，右鍵選單提供快速切換產生器、**將剪貼簿文字直接轉為 QR Code** 以及「結束程式」。
 - **單一實例保護**：程式已縮小在系統匣時若再次點擊執行檔，會自動喚醒既有視窗而不重複啟動。
 
-## 執行與重新編譯
+## 下載與執行
 
-- 直接執行發佈目錄下的執行檔：`publish\BarcodeOceanLocal.exe`
-- 若需從原始碼重新建置發佈：
-  ```powershell
-  dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o .\publish
-  ```
+### 方式一：直接下載執行檔（推薦）
+前往本專案的 **[GitHub Releases](https://github.com/eton7946/BarcodeGenerator/releases/latest)** 頁面下載：
+- **`BarcodeOceanLocal.exe`（免安裝獨立版）**：內建完整執行環境，任何 Windows 10 / 11（64 位元）電腦下載後**直接雙擊即可執行**，無須額外安裝 .NET Runtime。
+- **`BarcodeOceanLocal-light.exe`（輕量版）**：體積較小（約 20 MB），適用於電腦已安裝 .NET 9 Desktop Runtime 的環境。
+
+### 方式二：從原始碼自行編譯
+```powershell
+# 免安裝獨立單一執行檔 (Self-Contained)
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o .\publish\standalone
+
+# 輕量單一執行檔 (需已安裝 .NET 9 Desktop Runtime)
+dotnet publish -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
+```
