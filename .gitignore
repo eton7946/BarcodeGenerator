@@ -1,0 +1,23 @@
+## .NET / Visual Studio 建置與輸出目錄
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+[Ll]og/
+[Ll]ogs/
+
+## IDE 與使用者本機設定
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## 測試與暫存檔
+TestResults/
+selftest.*
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,95 @@
+<Window x:Class="BarcodeOceanLocal.Views.PdfLayoutDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="輸出頁面排版設定 (PDF 佈局)"
+        Width="480" Height="490"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{StaticResource BgPageBrush}">
+    <Border Background="White" Margin="14" CornerRadius="10" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" Padding="20">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                <TextBlock Text="PDF 輸出頁面排版設定" FontSize="17" FontWeight="Bold" Foreground="{StaticResource TextMainBrush}"/>
+                <TextBlock Text="適用於標籤印表機單張列印或 A4 多格自動排版列印" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1">
+                <TextBlock Text="紙張大小 / 方向" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+                <ComboBox x:Name="CmbPaperMode" Height="34" FontSize="13" VerticalContentAlignment="Center"
+                          SelectionChanged="CmbPaperMode_SelectionChanged" Margin="0,0,0,12">
+                    <ComboBoxItem Content="每頁一個標籤，適用於標籤印表機"/>
+                    <ComboBoxItem Content="為每個標籤產生單獨的檔案"/>
+                    <ComboBoxItem Content="A4紙 / 縱向 / 210×297毫米"/>
+                    <ComboBoxItem Content="A4紙 / 橫向 / 297×210毫米"/>
+                    <ComboBoxItem Content="自訂紙張尺寸"/>
+                </ComboBox>
+
+                <!-- 自訂紙張尺寸 -->
+                <Grid x:Name="CustomSizePanel" Margin="0,0,0,12" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="自訂紙張寬度 (mm)" FontSize="12" Foreground="#475569" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtCustomW" Text="100" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="自訂紙張高度 (mm)" FontSize="12" Foreground="#475569" Margin="0,0,0,4"/>
+                        <TextBox x:Name="TxtCustomH" Text="60" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Text="頁邊距 (mm)" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+                <UniformGrid Columns="4" Margin="0,0,0,12">
+                    <StackPanel Margin="0,0,6,0">
+                        <TextBlock Text="上" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtMarginTop" Text="0" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Margin="3,0,3,0">
+                        <TextBlock Text="下" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtMarginBottom" Text="0" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Margin="3,0,3,0">
+                        <TextBlock Text="左" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtMarginLeft" Text="0" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Margin="6,0,0,0">
+                        <TextBlock Text="右" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtMarginRight" Text="0" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                </UniformGrid>
+
+                <TextBlock Text="標籤間距 (mm)" Style="{StaticResource FieldLabel}" Margin="0,0,0,6"/>
+                <UniformGrid Columns="2" Margin="0,0,0,14">
+                    <StackPanel Margin="0,0,6,0">
+                        <TextBlock Text="上下間距" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtGapV" Text="0" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Margin="6,0,0,0">
+                        <TextBlock Text="左右間距" FontSize="11.5" Foreground="#64748B" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtGapH" Text="0" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                </UniformGrid>
+
+                <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                    <CheckBox x:Name="ChkCutLines" Content="添加裁切線" FontSize="13" Margin="0,0,24,0"/>
+                    <CheckBox x:Name="ChkCropMarks" Content="添加裁切標記" FontSize="13"/>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                <Button Content="重設預設" Style="{StaticResource OutlineButton}" Margin="0,0,10,0" Click="BtnReset_Click"/>
+                <Button Content="取消" Style="{StaticResource OutlineButton}" Width="76" Margin="0,0,10,0" IsCancel="True"/>
+                <Button Content="儲存設定" Style="{StaticResource PrimaryButton}" Width="96" IsDefault="True" Click="BtnSave_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>
